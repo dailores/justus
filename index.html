@@ -384,7 +384,7 @@ function startCountdown() {
     const h = Math.floor((diff % 86400000) / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
-    bar.innerHTML = `<strong>${d}</strong> days <strong>${String(h).padStart(2,'0')}</strong>:<strong>${String(m).padStart(2,'0')}</strong>:<strong>${String(s).padStart(2,'0')}</strong> until home`;
+    bar.innerHTML = `<strong>${d}</strong> days <strong>${String(h).padStart(2,'0')}</strong>:<strong>${String(m).padStart(2,'0')}</strong>:<strong>${String(s).padStart(2,'0')}</strong> until Homecoming`;
   }
   tick();
   setInterval(tick, 1000);
@@ -445,8 +445,10 @@ window.submitCheckin = async function() {
     toast('Check-in sent ♡');
     loadCheckins();
   } catch(e) { toast('Error saving — check Firebase.'); }
-  btn.innerHTML = 'Send check-in';
-  btn.disabled = false;
+  finally {
+    btn.innerHTML = 'Send check-in';
+    btn.disabled = false;
+  }
 };
 async function loadCheckins() {
   const feed = document.getElementById('ci-feed');
@@ -474,8 +476,10 @@ window.submitGratitude = async function() {
     toast('Posted to the wall ♡');
     loadGratitude();
   } catch(e) { toast('Error — check Firebase.'); }
-  btn.innerHTML = 'Post to wall';
-  btn.disabled = false;
+  finally {
+    btn.innerHTML = 'Post to wall';
+    btn.disabled = false;
+  }
 };
 async function loadGratitude() {
   const wall = document.getElementById('gr-wall');
@@ -529,8 +533,10 @@ window.sendLetter = async function() {
     document.getElementById('lt-text').value = '';
     toast('Letter sent ♡');
   } catch(e) { toast('Error — check Firebase.'); }
-  btn.innerHTML = 'Send letter';
-  btn.disabled = false;
+  finally {
+    btn.innerHTML = 'Send letter';
+    btn.disabled = false;
+  }
 };
 async function loadLetters() {
   const feed = document.getElementById('lt-feed');
