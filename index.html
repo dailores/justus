@@ -22,191 +22,41 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--ink);
-  min-height: 100vh;
-}
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); min-height: 100vh; }
 
 /* ── LOGIN ── */
-#login-screen {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  background: var(--cream);
-}
-.login-emblem {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 52px;
-  color: var(--clay);
-  margin-bottom: 8px;
-  letter-spacing: -1px;
-}
-.login-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 32px;
-  font-weight: 300;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-.login-sub {
-  font-size: 13px;
-  color: var(--light-muted);
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  margin-bottom: 2.5rem;
-}
-.login-box {
-  background: var(--white);
-  border: 1px solid var(--sand);
-  border-radius: 16px;
-  padding: 2rem;
-  width: 100%;
-  max-width: 360px;
-  box-shadow: 0 2px 24px rgba(44,24,16,.06);
-}
-.login-box label {
-  display: block;
-  font-size: 11px;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-.login-box input[type=password] {
-  width: 100%;
-  border: 1px solid var(--sand);
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 16px;
-  font-family: 'DM Sans', sans-serif;
-  background: var(--cream);
-  color: var(--ink);
-  letter-spacing: .15em;
-  outline: none;
-  transition: border-color .2s;
-}
+#login-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; background: var(--cream); }
+.login-emblem { font-family: 'Cormorant Garamond', serif; font-size: 52px; color: var(--clay); margin-bottom: 8px; letter-spacing: -1px; }
+.login-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); margin-bottom: 4px; }
+.login-sub { font-size: 13px; color: var(--light-muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 2.5rem; }
+.login-box { background: var(--white); border: 1px solid var(--sand); border-radius: 16px; padding: 2rem; width: 100%; max-width: 360px; box-shadow: 0 2px 24px rgba(44,24,16,.06); }
+.login-box label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.login-box input[type=password] { width: 100%; border: 1px solid var(--sand); border-radius: 10px; padding: 12px 16px; font-size: 16px; font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--ink); letter-spacing: .15em; outline: none; transition: border-color .2s; }
 .login-box input[type=password]:focus { border-color: var(--clay); }
-.login-error {
-  font-size: 13px;
-  color: var(--rust);
-  margin-top: 8px;
-  min-height: 18px;
-}
-.login-btn {
-  width: 100%;
-  margin-top: 1.25rem;
-  padding: 13px;
-  background: var(--bark);
-  color: var(--cream);
-  border: none;
-  border-radius: 10px;
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 500;
-  letter-spacing: .05em;
-  cursor: pointer;
-  transition: background .2s, transform .1s;
-}
+.login-error { font-size: 13px; color: var(--rust); margin-top: 8px; min-height: 18px; }
+.login-btn { width: 100%; margin-top: 1.25rem; padding: 13px; background: var(--bark); color: var(--cream); border: none; border-radius: 10px; font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: .05em; cursor: pointer; transition: background .2s, transform .1s; }
 .login-btn:hover { background: var(--rust); }
 .login-btn:active { transform: scale(.98); }
-.login-note {
-  margin-top: 1.25rem;
-  font-size: 12px;
-  color: var(--light-muted);
-  text-align: center;
-  line-height: 1.6;
-}
+.login-note { margin-top: 1.25rem; font-size: 12px; color: var(--light-muted); text-align: center; line-height: 1.6; }
 
 /* ── APP SHELL ── */
 #app { display: none; flex-direction: column; min-height: 100vh; }
 #app.visible { display: flex; }
-
-.top-bar {
-  background: var(--white);
-  border-bottom: 1px solid var(--sand);
-  padding: 0 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 56px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-.top-bar-brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 22px;
-  font-weight: 300;
-  color: var(--ink);
-  letter-spacing: -.3px;
-}
+.top-bar { background: var(--white); border-bottom: 1px solid var(--sand); padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.top-bar-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; color: var(--ink); letter-spacing: -.3px; }
 .top-bar-brand span { color: var(--clay); }
-.top-bar-right { font-size: 12px; color: var(--light-muted); }
-.logout-btn {
-  background: none;
-  border: 1px solid var(--sand);
-  border-radius: 8px;
-  padding: 5px 12px;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all .15s;
-}
+.logout-btn { background: none; border: 1px solid var(--sand); border-radius: 8px; padding: 5px 12px; font-size: 12px; color: var(--muted); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .15s; }
 .logout-btn:hover { border-color: var(--clay); color: var(--bark); }
-
-.countdown-bar {
-  background: var(--bark);
-  color: var(--cream);
-  text-align: center;
-  padding: 10px;
-  font-size: 13px;
-  letter-spacing: .04em;
-}
+.countdown-bar { background: var(--bark); color: var(--cream); text-align: center; padding: 10px; font-size: 13px; letter-spacing: .04em; }
 .countdown-bar strong { font-weight: 500; margin: 0 4px; }
-
-.main-content {
-  flex: 1;
-  max-width: 680px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 5rem;
-}
+.main-content { flex: 1; max-width: 680px; width: 100%; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
 
 /* ── NAV ── */
-.nav-tabs {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-bottom: 2px;
-}
+.nav-tabs { display: flex; gap: 6px; margin-bottom: 1.5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .nav-tabs::-webkit-scrollbar { display: none; }
-.nav-tab {
-  flex-shrink: 0;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid var(--sand);
-  background: var(--white);
-  font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--muted);
-  cursor: pointer;
-  transition: all .15s;
-  white-space: nowrap;
-}
+.nav-tab { flex-shrink: 0; padding: 8px 16px; border-radius: 20px; border: 1px solid var(--sand); background: var(--white); font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--muted); cursor: pointer; transition: all .15s; white-space: nowrap; }
 .nav-tab:hover { border-color: var(--clay); color: var(--bark); }
-.nav-tab.active {
-  background: var(--bark);
-  border-color: var(--bark);
-  color: var(--cream);
-}
+.nav-tab.active { background: var(--bark); border-color: var(--bark); color: var(--cream); }
 
 /* ── PANELS ── */
 .panel { display: none; animation: fadeIn .2s ease; }
@@ -214,99 +64,32 @@ body {
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ── CARDS ── */
-.card {
-  background: var(--white);
-  border: 1px solid var(--sand);
-  border-radius: 14px;
-  padding: 1.25rem;
-  margin-bottom: 14px;
-}
-.card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-weight: 400;
-  color: var(--ink);
-  margin-bottom: 1rem;
-}
-.card-muted {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.6;
-}
+.card { background: var(--white); border: 1px solid var(--sand); border-radius: 14px; padding: 1.25rem; margin-bottom: 14px; }
+.card h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--ink); margin-bottom: 1rem; }
+.card-muted { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
 /* ── WHO PICKER ── */
 .who-row { display: flex; gap: 8px; margin-bottom: 1rem; }
-.who-btn {
-  flex: 1;
-  padding: 8px;
-  text-align: center;
-  border: 1px solid var(--sand);
-  border-radius: 10px;
-  font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
-  cursor: pointer;
-  color: var(--muted);
-  background: var(--cream);
-  transition: all .15s;
-}
+.who-btn { flex: 1; padding: 8px; text-align: center; border: 1px solid var(--sand); border-radius: 10px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--muted); background: var(--cream); transition: all .15s; }
 .who-btn.active { background: var(--bark); border-color: var(--bark); color: var(--cream); }
 
 /* ── MOOD ── */
 .mood-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
-.mood-btn {
-  padding: 6px 13px;
-  border-radius: 20px;
-  border: 1px solid var(--sand);
-  background: var(--cream);
-  font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
-  cursor: pointer;
-  color: var(--muted);
-  transition: all .15s;
-}
+.mood-btn { padding: 6px 13px; border-radius: 20px; border: 1px solid var(--sand); background: var(--cream); font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--muted); transition: all .15s; }
 .mood-btn.sel { border-color: var(--clay); background: var(--warm); color: var(--bark); font-weight: 500; }
 
 /* ── INPUTS ── */
-textarea, input[type=text] {
-  width: 100%;
-  border: 1px solid var(--sand);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  outline: none;
-  transition: border-color .2s;
-  resize: vertical;
-}
+textarea, input[type=text] { width: 100%; border: 1px solid var(--sand); border-radius: 10px; padding: 10px 14px; font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--cream); outline: none; transition: border-color .2s; resize: vertical; }
 textarea { min-height: 80px; }
 textarea:focus, input[type=text]:focus { border-color: var(--clay); background: var(--white); }
-
-.btn {
-  padding: 9px 20px;
-  border-radius: 10px;
-  border: 1px solid var(--sand);
-  background: var(--white);
-  font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--ink);
-  cursor: pointer;
-  transition: all .15s;
-}
+.btn { padding: 9px 20px; border-radius: 10px; border: 1px solid var(--sand); background: var(--white); font-size: 13px; font-family: 'DM Sans', sans-serif; color: var(--ink); cursor: pointer; transition: all .15s; }
 .btn:hover { border-color: var(--clay); }
 .btn:active { transform: scale(.98); }
 .btn-primary { background: var(--bark); border-color: var(--bark); color: var(--cream); font-weight: 500; }
 .btn-primary:hover { background: var(--rust); border-color: var(--rust); }
 
 /* ── ENTRIES ── */
-.entry {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--warm);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--muted);
-}
+.entry { padding: 12px 0; border-bottom: 1px solid var(--warm); font-size: 14px; line-height: 1.6; color: var(--muted); }
 .entry:last-child { border-bottom: none; padding-bottom: 0; }
 .entry-meta { font-size: 12px; color: var(--light-muted); margin-bottom: 4px; }
 .entry-name { font-weight: 500; color: var(--bark); }
@@ -315,47 +98,18 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
 /* ── GRATITUDE WALL ── */
 .gratitude-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
 @media (max-width: 480px) { .gratitude-grid { grid-template-columns: 1fr; } }
-.g-note {
-  background: var(--warm);
-  border-radius: 12px;
-  padding: 14px;
-  font-size: 13px;
-  color: var(--ink);
-  line-height: 1.6;
-  font-style: italic;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px;
-}
+.g-note { background: var(--warm); border-radius: 12px; padding: 14px; font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink); line-height: 1.6; }
 .g-note-from { font-size: 11px; font-style: normal; color: var(--light-muted); margin-top: 8px; font-family: 'DM Sans', sans-serif; }
 
 /* ── PROMPT ── */
-.prompt-card {
-  background: var(--bark);
-  border-radius: 14px;
-  padding: 1.75rem 1.5rem;
-  text-align: center;
-  margin-bottom: 14px;
-}
+.prompt-card { background: var(--bark); border-radius: 14px; padding: 1.75rem 1.5rem; text-align: center; margin-bottom: 14px; }
 .prompt-tag { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--clay); margin-bottom: .75rem; }
-.prompt-text {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-weight: 300;
-  color: var(--cream);
-  line-height: 1.5;
-  margin-bottom: 1.25rem;
-  font-style: italic;
-}
+.prompt-text { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--cream); line-height: 1.5; margin-bottom: 1.25rem; font-style: italic; }
 .btn-outline-cream { border-color: rgba(250,247,242,.3); color: var(--cream); background: transparent; }
 .btn-outline-cream:hover { background: rgba(250,247,242,.1); border-color: rgba(250,247,242,.6); }
 
 /* ── LETTERS ── */
-.letter-item {
-  padding: 14px 0;
-  border-bottom: 1px solid var(--warm);
-  cursor: pointer;
-  transition: all .15s;
-}
+.letter-item { padding: 14px 0; border-bottom: 1px solid var(--warm); cursor: pointer; transition: padding-left .15s; }
 .letter-item:last-child { border-bottom: none; }
 .letter-item:hover { padding-left: 6px; }
 .letter-item-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
@@ -363,78 +117,35 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
 .letter-item-date { font-size: 12px; color: var(--light-muted); }
 .letter-preview { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--rust); display: inline-block; margin-left: 7px; vertical-align: middle; }
-
-.letter-modal-overlay {
-  display: none;
-  position: fixed; inset: 0;
-  background: rgba(44,24,16,.5);
-  z-index: 200;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-}
+.letter-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(44,24,16,.5); z-index: 200; align-items: center; justify-content: center; padding: 1.5rem; }
 .letter-modal-overlay.open { display: flex; }
-.letter-modal {
-  background: var(--white);
-  border-radius: 16px;
-  padding: 1.75rem;
-  max-width: 500px;
-  width: 100%;
-  max-height: 80vh;
-  overflow-y: auto;
-}
+.letter-modal { background: var(--white); border-radius: 16px; padding: 1.75rem; max-width: 500px; width: 100%; max-height: 80vh; overflow-y: auto; }
 .letter-modal-from { font-size: 12px; color: var(--light-muted); margin-bottom: 6px; }
-.letter-modal-body {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-weight: 300;
-  line-height: 1.8;
-  color: var(--ink);
-  white-space: pre-wrap;
-}
+.letter-modal-body { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; line-height: 1.8; color: var(--ink); white-space: pre-wrap; }
 .letter-modal-close { margin-top: 1.5rem; }
 
 /* ── GOALS ── */
 .goal-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--warm); }
 .goal-item:last-child { border-bottom: none; }
-.goal-cb {
-  width: 22px; height: 22px; border-radius: 50%;
-  border: 1.5px solid var(--clay);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; flex-shrink: 0; transition: all .2s;
-  color: transparent; font-size: 13px;
-}
+.goal-cb { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--clay); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: all .2s; color: transparent; font-size: 13px; }
 .goal-cb.done { background: var(--success); border-color: var(--success); color: white; }
-.goal-txt { font-size: 14px; color: var(--ink); flex: 1; transition: all .2s; }
+.goal-txt { font-size: 14px; color: var(--ink); flex: 1; }
 .goal-txt.done { color: var(--light-muted); text-decoration: line-through; }
 .goal-del { font-size: 18px; color: var(--sand); cursor: pointer; padding: 0 4px; transition: color .15s; }
 .goal-del:hover { color: var(--rust); }
 .add-row { display: flex; gap: 8px; margin-top: 12px; }
 .add-row input { flex: 1; min-height: unset; }
 
-/* ── SPINNER ── */
-.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(250,247,242,.3); border-top-color: var(--cream); border-radius: 50%; animation: spin .6s linear infinite; vertical-align: middle; margin-right: 6px; }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* ── TOAST ── */
-#toast {
-  position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: var(--bark); color: var(--cream); padding: 10px 22px;
-  border-radius: 20px; font-size: 13px; opacity: 0; transition: all .3s;
-  pointer-events: none; z-index: 999; white-space: nowrap;
-}
-#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
 /* ── VIEW TOGGLE ── */
 .view-toggle { display: flex; gap: 6px; margin-bottom: 1rem; }
-.vt-btn {
-  flex: 1; padding: 8px; text-align: center;
-  border: 1px solid var(--sand); border-radius: 10px;
-  font-size: 13px; font-family: 'DM Sans', sans-serif;
-  cursor: pointer; color: var(--muted); background: var(--cream); transition: all .15s;
-}
+.vt-btn { flex: 1; padding: 8px; text-align: center; border: 1px solid var(--sand); border-radius: 10px; font-size: 13px; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--muted); background: var(--cream); transition: all .15s; }
 .vt-btn.active { background: var(--bark); border-color: var(--bark); color: var(--cream); }
 
+/* ── MISC ── */
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(250,247,242,.3); border-top-color: var(--cream); border-radius: 50%; animation: spin .6s linear infinite; vertical-align: middle; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+#toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--bark); color: var(--cream); padding: 10px 22px; border-radius: 20px; font-size: 13px; opacity: 0; transition: all .3s; pointer-events: none; z-index: 999; white-space: nowrap; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .section-loading { text-align: center; padding: 2rem; color: var(--light-muted); font-size: 14px; }
 </style>
 </head>
@@ -449,7 +160,7 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
     <label for="pw-input">Password</label>
     <input type="password" id="pw-input" placeholder="Enter your shared password" autocomplete="current-password"/>
     <div class="login-error" id="login-error"></div>
-    <button class="login-btn" onclick="doLogin()" id="login-btn">Enter</button>
+    <button class="login-btn" onclick="doLogin()">Enter</button>
     <div class="login-note">This is a private space for you and your partner only.</div>
   </div>
 </div>
@@ -461,9 +172,7 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
     <button class="logout-btn" onclick="doLogout()">Sign out</button>
   </div>
 
-  <div class="countdown-bar" id="countdown-bar">
-    Loading countdown...
-  </div>
+  <div class="countdown-bar" id="countdown-bar">Loading...</div>
 
   <div class="main-content">
     <div class="nav-tabs">
@@ -472,7 +181,6 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
       <button class="nav-tab" onclick="showTab('prompts',this)">Prompts</button>
       <button class="nav-tab" onclick="showTab('letters',this)">Letters</button>
       <button class="nav-tab" onclick="showTab('goals',this)">Our List</button>
-      <button class="nav-tab" onclick="showTab('settings',this)">Settings</button>
     </div>
 
     <!-- CHECK-IN -->
@@ -562,40 +270,6 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
         </div>
       </div>
     </div>
-
-    <!-- SETTINGS -->
-    <div id="panel-settings" class="panel">
-      <div class="card">
-        <h3>Countdown</h3>
-        <p class="card-muted" style="margin-bottom:1rem">Set the date you're counting down to — homecoming, a call, a visit.</p>
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase">Target date</label>
-        <input type="date" id="target-date" style="width:100%;margin-bottom:10px"/>
-        <input type="text" id="target-label" placeholder="Label (e.g. 'Home'" style="margin-bottom:10px"/>
-        <button class="btn btn-primary" onclick="saveCountdown()">Save countdown</button>
-      </div>
-      <div class="card">
-        <h3>Name prompts</h3>
-        <p class="card-muted" style="margin-bottom:1rem">Personalise the names shown in the app.</p>
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Her name</label>
-        <input type="text" id="name-her" placeholder="e.g. Sarah" style="margin-bottom:10px"/>
-        <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">His name</label>
-        <input type="text" id="name-him" placeholder="e.g. James" style="margin-bottom:10px"/>
-        <button class="btn btn-primary" onclick="saveNames()">Save names</button>
-      </div>
-      <div class="card">
-        <h3>Firebase setup</h3>
-        <p class="card-muted" style="margin-bottom:1rem">Paste your Firebase config below (from Firebase Console → Project Settings → Your apps). This is stored only in your browser.</p>
-        <textarea id="fb-config" style="min-height:140px;font-family:monospace;font-size:12px" placeholder='{
-  "apiKey": "...",
-  "authDomain": "...",
-  "projectId": "...",
-  "storageBucket": "...",
-  "messagingSenderId": "...",
-  "appId": "..."
-}'></textarea>
-        <button class="btn btn-primary" style="margin-top:10px" onclick="saveFbConfig()">Save & reload</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -610,17 +284,16 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
 
 <div id="toast"></div>
 
-<!-- Firebase SDKs -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, doc, setDoc, getDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// ── CONFIG ──────────────────────────────────────────────────────────────────
+// ── CONFIG ───────────────────────────────────────────────────────────────────
 // STEP 1: Replace the password below with your shared password.
 const SHARED_PASSWORD = "oursecret";
 
 // STEP 2: Paste your Firebase config here (or use the Settings tab at runtime).
-let FB_CONFIG = {
+const FB_CONFIG = {
   apiKey: "AIzaSyARwS0BuTcN3rUjQLpGS7f0bjmS3Gu1KZM",
   authDomain: "together-apart-36794.firebaseapp.com",
   projectId: "together-apart-36794",
@@ -628,31 +301,19 @@ let FB_CONFIG = {
   messagingSenderId: "379140197917",
   appId: "1:379140197917:web:4a43fbad439f684c7880f4"
 };
+
+// Homecoming date
+const HOMECOMING = new Date('2026-10-31T00:00:00');
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Load saved config from localStorage if available
-const savedConfig = localStorage.getItem('fb_config');
-if (savedConfig) { try { FB_CONFIG = JSON.parse(savedConfig); } catch(e) {} }
-
-let db = null;
-function initFirebase() {
-  try {
-    const app = initializeApp(FB_CONFIG);
-    db = getFirestore(app);
-    return true;
-  } catch(e) {
-    console.warn('Firebase not configured:', e.message);
-    return false;
-  }
-}
-initFirebase();
+const app = initializeApp(FB_CONFIG);
+const db = getFirestore(app);
 
 // ── STATE ────────────────────────────────────────────────────────────────────
-let state = {
+const state = {
   ciWho: 'her', grWho: 'her', ltWho: 'her',
   ciMood: '', promptIdx: 0,
-  names: { her: 'Her', him: 'Him' },
-  countdown: { date: '', label: 'Home' }
+  names: { her: 'Her', him: 'Him' }
 };
 
 const PROMPTS = [
@@ -680,24 +341,18 @@ function fmtDate(ts) {
   const d = ts.toDate ? ts.toDate() : new Date(ts);
   return d.toLocaleDateString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
 }
-function noDb() {
-  toast('Firebase not connected. Configure it in Settings.');
-  return true;
-}
 
 // ── LOGIN ────────────────────────────────────────────────────────────────────
 window.doLogin = function() {
   const val = document.getElementById('pw-input').value;
   const err = document.getElementById('login-error');
-  const btn = document.getElementById('login-btn');
   if (val === SHARED_PASSWORD) {
     sessionStorage.setItem('auth', '1');
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('app').classList.add('visible');
-    loadSettings();
+    startCountdown();
     loadCheckins();
     loadGratitude();
-    startCountdown();
   } else {
     err.textContent = 'That password isn\'t right. Try again.';
     document.getElementById('pw-input').value = '';
@@ -711,14 +366,28 @@ window.doLogout = function() {
   location.reload();
 };
 
-// Auto-login if session active
 if (sessionStorage.getItem('auth') === '1') {
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').classList.add('visible');
-  loadSettings();
+  startCountdown();
   loadCheckins();
   loadGratitude();
-  startCountdown();
+}
+
+// ── COUNTDOWN ────────────────────────────────────────────────────────────────
+function startCountdown() {
+  function tick() {
+    const bar = document.getElementById('countdown-bar');
+    const diff = HOMECOMING - new Date();
+    if (diff <= 0) { bar.textContent = 'Welcome home 🎉'; return; }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    bar.innerHTML = `<strong>${d}</strong> days <strong>${String(h).padStart(2,'0')}</strong>:<strong>${String(m).padStart(2,'0')}</strong>:<strong>${String(s).padStart(2,'0')}</strong> until home`;
+  }
+  tick();
+  setInterval(tick, 1000);
 }
 
 // ── TABS ─────────────────────────────────────────────────────────────────────
@@ -758,114 +427,36 @@ const MOODS = ['🌟 Great','😊 Good','😐 Okay','😔 Missing you','😤 Fru
   });
 })();
 
-// ── COUNTDOWN ────────────────────────────────────────────────────────────────
-function startCountdown() {
-  function tick() {
-    const bar = document.getElementById('countdown-bar');
-    const { date, label } = state.countdown;
-    if (!date) { bar.textContent = 'Set a countdown date in Settings ↗'; return; }
-    const diff = new Date(date) - new Date();
-    if (diff <= 0) { bar.textContent = label + ' — the day is here! 🎉'; return; }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    bar.innerHTML = `<strong>${d}</strong> days <strong>${String(h).padStart(2,'0')}</strong>:<strong>${String(m).padStart(2,'0')}</strong>:<strong>${String(s).padStart(2,'0')}</strong> until ${label || 'home'}`;
-  }
-  tick();
-  setInterval(tick, 1000);
-}
-
-// ── SETTINGS ─────────────────────────────────────────────────────────────────
-async function loadSettings() {
-  const local = localStorage.getItem('just_us_settings');
-  if (local) {
-    try {
-      const s = JSON.parse(local);
-      if (s.names) state.names = s.names;
-      if (s.countdown) state.countdown = s.countdown;
-      if (s.countdown?.date) document.getElementById('target-date').value = s.countdown.date;
-      if (s.countdown?.label) document.getElementById('target-label').value = s.countdown.label;
-      if (s.names?.her) document.getElementById('name-her').value = s.names.her;
-      if (s.names?.him) document.getElementById('name-him').value = s.names.him;
-    } catch(e) {}
-  }
-  if (!db) return;
-  try {
-    const snap = await getDoc(doc(db, 'settings', 'main'));
-    if (snap.exists()) {
-      const d = snap.data();
-      if (d.names) { state.names = d.names; document.getElementById('name-her').value = d.names.her || ''; document.getElementById('name-him').value = d.names.him || ''; }
-      if (d.countdown) { state.countdown = d.countdown; if (d.countdown.date) document.getElementById('target-date').value = d.countdown.date; if (d.countdown.label) document.getElementById('target-label').value = d.countdown.label; }
-      localStorage.setItem('just_us_settings', JSON.stringify(d));
-    }
-  } catch(e) {}
-}
-window.saveCountdown = async function() {
-  const date = document.getElementById('target-date').value;
-  const label = document.getElementById('target-label').value || 'Home';
-  state.countdown = { date, label };
-  const s = JSON.parse(localStorage.getItem('just_us_settings') || '{}');
-  s.countdown = state.countdown;
-  localStorage.setItem('just_us_settings', JSON.stringify(s));
-  if (db) { try { await setDoc(doc(db,'settings','main'), { countdown: state.countdown }, { merge:true }); } catch(e){} }
-  toast('Countdown saved ♡');
-};
-window.saveNames = async function() {
-  const her = document.getElementById('name-her').value || 'Her';
-  const him = document.getElementById('name-him').value || 'Him';
-  state.names = { her, him };
-  const s = JSON.parse(localStorage.getItem('just_us_settings') || '{}');
-  s.names = state.names;
-  localStorage.setItem('just_us_settings', JSON.stringify(s));
-  if (db) { try { await setDoc(doc(db,'settings','main'), { names: state.names }, { merge:true }); } catch(e){} }
-  toast('Names saved ♡');
-};
-window.saveFbConfig = function() {
-  const raw = document.getElementById('fb-config').value.trim();
-  try {
-    const parsed = JSON.parse(raw);
-    localStorage.setItem('fb_config', JSON.stringify(parsed));
-    toast('Config saved — reloading...');
-    setTimeout(() => location.reload(), 800);
-  } catch(e) { toast('Invalid JSON — check your config.'); }
-};
-
 // ── CHECK-IN ─────────────────────────────────────────────────────────────────
 window.submitCheckin = async function() {
   const text = document.getElementById('ci-text').value.trim();
   if (!text) { toast('Write something first ♡'); return; }
-  if (noDb() && !db) return;
   const btn = document.getElementById('ci-btn');
   btn.innerHTML = '<span class="spinner"></span> Sending...';
   btn.disabled = true;
   try {
-    await addDoc(collection(db, 'checkins'), {
-      who: state.ciWho,
-      name: state.names[state.ciWho],
-      mood: state.ciMood,
-      text,
-      ts: new Date()
+    await addDoc(collection(db,'checkins'), {
+      who: state.ciWho, name: state.names[state.ciWho],
+      mood: state.ciMood, text, ts: new Date()
     });
     document.getElementById('ci-text').value = '';
     state.ciMood = '';
     document.querySelectorAll('.mood-btn').forEach(x => x.classList.remove('sel'));
     toast('Check-in sent ♡');
     loadCheckins();
-  } catch(e) { toast('Error saving — check Firebase config.'); }
+  } catch(e) { toast('Error saving — check Firebase.'); }
   btn.innerHTML = 'Send check-in';
   btn.disabled = false;
 };
 async function loadCheckins() {
   const feed = document.getElementById('ci-feed');
-  if (!db) { feed.innerHTML = '<p class="card-muted">Connect Firebase in Settings to save check-ins.</p>'; return; }
   try {
     const q = query(collection(db,'checkins'), orderBy('ts','desc'), limit(20));
     const snap = await getDocs(q);
     if (snap.empty) { feed.innerHTML = '<p class="card-muted">No check-ins yet. Send the first one ♡</p>'; return; }
     feed.innerHTML = snap.docs.map(d => {
       const r = d.data();
-      return `<div class="entry"><div class="entry-meta"><span class="entry-name">${r.name||r.who}</span>${r.mood ? `<span class="entry-mood">${r.mood}</span>` : ''} &middot; ${fmtDate(r.ts)}</div>${r.text}</div>`;
+      return `<div class="entry"><div class="entry-meta"><span class="entry-name">${r.name||r.who}</span>${r.mood?`<span class="entry-mood">${r.mood}</span>`:''} &middot; ${fmtDate(r.ts)}</div>${r.text}</div>`;
     }).join('');
   } catch(e) { feed.innerHTML = '<p class="card-muted">Could not load check-ins.</p>'; }
 }
@@ -874,7 +465,6 @@ async function loadCheckins() {
 window.submitGratitude = async function() {
   const text = document.getElementById('gr-text').value.trim();
   if (!text) { toast('Write something first ♡'); return; }
-  if (!db) { noDb(); return; }
   const btn = document.getElementById('gr-btn');
   btn.innerHTML = '<span class="spinner"></span> Posting...';
   btn.disabled = true;
@@ -883,13 +473,12 @@ window.submitGratitude = async function() {
     document.getElementById('gr-text').value = '';
     toast('Posted to the wall ♡');
     loadGratitude();
-  } catch(e) { toast('Error — check Firebase config.'); }
+  } catch(e) { toast('Error — check Firebase.'); }
   btn.innerHTML = 'Post to wall';
   btn.disabled = false;
 };
 async function loadGratitude() {
   const wall = document.getElementById('gr-wall');
-  if (!db) { wall.innerHTML = '<p class="card-muted" style="grid-column:1/-1">Connect Firebase in Settings.</p>'; return; }
   try {
     const q = query(collection(db,'gratitude'), orderBy('ts','desc'), limit(20));
     const snap = await getDocs(q);
@@ -910,7 +499,6 @@ window.newPrompt = function() {
 };
 async function loadPromptResponses() {
   const feed = document.getElementById('p-feed');
-  if (!db) { feed.innerHTML = '<p class="card-muted">Connect Firebase in Settings.</p>'; return; }
   try {
     const q = query(collection(db,'prompt_responses'), orderBy('ts','desc'), limit(20));
     const snap = await getDocs(q);
@@ -933,7 +521,6 @@ window.setLetterView = function(v, btn) {
 window.sendLetter = async function() {
   const text = document.getElementById('lt-text').value.trim();
   if (!text) { toast('Write something first ♡'); return; }
-  if (!db) { noDb(); return; }
   const btn = document.getElementById('lt-btn');
   btn.innerHTML = '<span class="spinner"></span> Sending...';
   btn.disabled = true;
@@ -941,13 +528,12 @@ window.sendLetter = async function() {
     await addDoc(collection(db,'letters'), { who: state.ltWho, name: state.names[state.ltWho], text, read: false, ts: new Date() });
     document.getElementById('lt-text').value = '';
     toast('Letter sent ♡');
-  } catch(e) { toast('Error — check Firebase config.'); }
+  } catch(e) { toast('Error — check Firebase.'); }
   btn.innerHTML = 'Send letter';
   btn.disabled = false;
 };
 async function loadLetters() {
   const feed = document.getElementById('lt-feed');
-  if (!db) { feed.innerHTML = '<p class="card-muted">Connect Firebase in Settings.</p>'; return; }
   try {
     const q = query(collection(db,'letters'), orderBy('ts','desc'), limit(30));
     const snap = await getDocs(q);
@@ -969,7 +555,7 @@ window.openLetter = async function(id, name, date, text, el) {
   document.getElementById('lm-body').textContent = text.replace(/\\n/g,'\n');
   document.getElementById('letter-modal-overlay').classList.add('open');
   const dot = el.querySelector('.unread-dot');
-  if (dot && db) { dot.remove(); try { await updateDoc(doc(db,'letters',id), { read: true }); } catch(e){} }
+  if (dot) { dot.remove(); try { await updateDoc(doc(db,'letters',id), { read: true }); } catch(e){} }
 };
 window.closeLetter = function(e) {
   if (!e || e.target === document.getElementById('letter-modal-overlay') || !e.target.closest('.letter-modal')) {
@@ -982,7 +568,6 @@ window.addGoal = async function() {
   const inp = document.getElementById('goal-input');
   const text = inp.value.trim();
   if (!text) return;
-  if (!db) { noDb(); return; }
   try {
     await addDoc(collection(db,'goals'), { text, done: false, ts: new Date() });
     inp.value = '';
@@ -993,7 +578,6 @@ window.addGoal = async function() {
 document.getElementById('goal-input').addEventListener('keydown', e => { if (e.key === 'Enter') addGoal(); });
 async function loadGoals() {
   const list = document.getElementById('goal-list');
-  if (!db) { list.innerHTML = '<p class="card-muted">Connect Firebase in Settings.</p>'; return; }
   try {
     const q = query(collection(db,'goals'), orderBy('ts','asc'));
     const snap = await getDocs(q);
@@ -1001,7 +585,7 @@ async function loadGoals() {
     list.innerHTML = snap.docs.map(d => {
       const r = d.data(); const id = d.id;
       return `<div class="goal-item">
-        <div class="goal-cb${r.done?' done':''}${r.done?' done':''}" onclick="toggleGoal('${id}',this)">${r.done?'✓':''}</div>
+        <div class="goal-cb${r.done?' done':''}" onclick="toggleGoal('${id}',this)">${r.done?'✓':''}</div>
         <div class="goal-txt${r.done?' done':''}">${r.text}</div>
         <div class="goal-del" onclick="delGoal('${id}',this.parentElement)">×</div>
       </div>`;
@@ -1009,7 +593,6 @@ async function loadGoals() {
   } catch(e) { list.innerHTML = '<p class="card-muted">Could not load list.</p>'; }
 }
 window.toggleGoal = async function(id, cb) {
-  if (!db) return;
   const done = !cb.classList.contains('done');
   cb.classList.toggle('done', done);
   cb.textContent = done ? '✓' : '';
@@ -1018,7 +601,6 @@ window.toggleGoal = async function(id, cb) {
   try { await updateDoc(doc(db,'goals',id), { done }); } catch(e) {}
 };
 window.delGoal = async function(id, el) {
-  if (!db) return;
   el.remove();
   try { await deleteDoc(doc(db,'goals',id)); } catch(e) {}
 };
