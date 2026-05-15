@@ -317,16 +317,102 @@ const state = {
 };
 
 const PROMPTS = [
+  // Memory
   { tag:'Memory',    text:'What\'s a moment from early in our relationship that still makes you smile?' },
+  { tag:'Memory',    text:'What\'s the first thing you said to me that you remember clearly?' },
+  { tag:'Memory',    text:'What\'s a trip or adventure we took that you still think about?' },
+  { tag:'Memory',    text:'What\'s a small, ordinary moment with me that turned out to mean a lot?' },
+  { tag:'Memory',    text:'When did you first know you were in love with me?' },
+  { tag:'Memory',    text:'What\'s something we laughed about together that still makes you smile?' },
+
+  // Future
   { tag:'Future',    text:'What\'s the first thing you want to do when we\'re finally together again?' },
+  { tag:'Future',    text:'What does our home feel like in your ideal future — describe it in detail.' },
+  { tag:'Future',    text:'What\'s a tradition you want us to start when you\'re home?' },
+  { tag:'Future',    text:'Where do you want us to be as a couple one year from now?' },
+  { tag:'Future',    text:'What\'s a dream you have for us that you\'ve never said out loud?' },
+  { tag:'Future',    text:'If we could live anywhere in the world together, where would you choose and why?' },
+
+  // Gratitude
   { tag:'Gratitude', text:'What\'s something your partner did that you never properly thanked them for?' },
+  { tag:'Gratitude', text:'What\'s something I do that makes your life easier that you might take for granted?' },
+  { tag:'Gratitude', text:'What quality in me are you most grateful for right now?' },
+  { tag:'Gratitude', text:'When have I shown up for you in a way that really mattered?' },
+  { tag:'Gratitude', text:'What\'s something about our relationship you would never trade, even on the hard days?' },
+
+  // Trust
+  { tag:'Trust',     text:'What does feeling truly safe with someone look like to you?' },
+  { tag:'Trust',     text:'Is there a moment where I rebuilt your trust in me? What did that mean to you?' },
+  { tag:'Trust',     text:'What\'s one thing I could do consistently that would help you feel more secure in us?' },
+  { tag:'Trust',     text:'What does loyalty mean to you — beyond just faithfulness?' },
+  { tag:'Trust',     text:'What\'s something you\'ve been afraid to trust me with? What would help?' },
+  { tag:'Trust',     text:'When do you feel most confident in us? What creates that feeling?' },
+  { tag:'Trust',     text:'Is there something from our past that still quietly affects how you trust? Can you share it?' },
+
+  // Communication
+  { tag:'Communication', text:'What\'s something you\'ve wanted to say to me but haven\'t found the right moment for?' },
+  { tag:'Communication', text:'When do you feel most heard by me? What am I doing in those moments?' },
+  { tag:'Communication', text:'What\'s a topic we tend to avoid that you wish we could talk about more openly?' },
+  { tag:'Communication', text:'How do you prefer to work through conflict — and what do you need from me during it?' },
+  { tag:'Communication', text:'What\'s something I do that unintentionally shuts you down? I want to know.' },
+  { tag:'Communication', text:'What does a good apology look like to you? What makes you feel genuinely forgiven?' },
+  { tag:'Communication', text:'When you\'re struggling, what do you need most — advice, or just to be heard?' },
+  { tag:'Communication', text:'Is there a misunderstanding between us that never got fully resolved? Let\'s try again.' },
+
+  // Growth
   { tag:'Growth',    text:'What\'s one thing you want us to do differently — and how can I help?' },
-  { tag:'Playful',   text:'If we could teleport anywhere together right now, where would you take us?' },
-  { tag:'Deep',      text:'What do you wish I understood better about what you\'re going through?' },
+  { tag:'Growth',    text:'What\'s something you\'ve learned about yourself during this deployment?' },
+  { tag:'Growth',    text:'What\'s a pattern in our relationship you\'d like us to break together?' },
+  { tag:'Growth',    text:'What does a healthy relationship look like to you — what are the non-negotiables?' },
+  { tag:'Growth',    text:'What\'s one habit you\'d like to build together when you\'re home?' },
+  { tag:'Growth',    text:'What\'s something hard we\'ve been through that you\'re proud we survived?' },
+  { tag:'Growth',    text:'What would you want us to work on with a couples counselor if we ever tried it?' },
+
+  // Love
   { tag:'Love',      text:'When do you feel most loved by me? I want to do more of that.' },
+  { tag:'Love',      text:'How has the way you love me changed since we first got together?' },
+  { tag:'Love',      text:'What\'s something I do without realizing it that makes you feel deeply cared for?' },
+  { tag:'Love',      text:'What does love mean to you right now — in this season of life?' },
+  { tag:'Love',      text:'What\'s something you love about me that you don\'t say enough?' },
+  { tag:'Love',      text:'How do you want to be loved differently than you have been? Be honest.' },
+
+  // Deep
+  { tag:'Deep',      text:'What do you wish I understood better about what you\'re going through?' },
+  { tag:'Deep',      text:'What\'s your biggest fear about us — and what would make it smaller?' },
+  { tag:'Deep',      text:'What do you need from this relationship that you\'re not getting right now?' },
+  { tag:'Deep',      text:'What\'s something about yourself you\'re still figuring out?' },
+  { tag:'Deep',      text:'What does home mean to you — not the place, but the feeling?' },
+  { tag:'Deep',      text:'What\'s the hardest part of this distance that you haven\'t fully admitted yet?' },
+  { tag:'Deep',      text:'What do you want our relationship to stand for — what\'s its purpose beyond just the two of us?' },
+
+  // Playful
+  { tag:'Playful',   text:'If we could teleport anywhere together right now, where would you take us?' },
+  { tag:'Playful',   text:'What\'s a ridiculous adventure you want us to go on together someday?' },
+  { tag:'Playful',   text:'If we had a whole week with no responsibilities, how would you spend it?' },
+  { tag:'Playful',   text:'What\'s something on your bucket list that you\'d want me there for?' },
+  { tag:'Playful',   text:'What song do you think is ours right now, in this moment?' },
+  { tag:'Playful',   text:'If you could plan our perfect homecoming day from start to finish, what would it look like?' },
+
+  // Dream
   { tag:'Dream',     text:'What does our life look like five years from now — paint the picture.' },
-  { tag:'Hard',      text:'Is there something unsaid between us that you\'ve been carrying? I\'m ready to listen.' },
+  { tag:'Dream',     text:'What kind of old couple do you want us to be?' },
+  { tag:'Dream',     text:'What\'s something you\'ve always wanted to build or create together?' },
+  { tag:'Dream',     text:'If money and time were no issue, what would our life look like?' },
+
+  // Simple
   { tag:'Simple',    text:'What tiny everyday thing do you miss most about being together?' },
+  { tag:'Simple',    text:'What\'s a smell, sound, or place that instantly makes you think of me?' },
+  { tag:'Simple',    text:'What\'s something small I do that you hope I never stop doing?' },
+  { tag:'Simple',    text:'What\'s the most ordinary moment with me that felt extraordinary?' },
+  { tag:'Simple',    text:'What do you want our Sunday mornings to look like when you\'re home?' },
+
+  // Hard
+  { tag:'Hard',      text:'Is there something unsaid between us that you\'ve been carrying? I\'m ready to listen.' },
+  { tag:'Hard',      text:'What\'s something you\'ve never forgiven yourself for in our relationship?' },
+  { tag:'Hard',      text:'Is there a version of me you\'ve lost faith in? What would bring it back?' },
+  { tag:'Hard',      text:'What\'s the most honest thing you could say about where we are right now?' },
+  { tag:'Hard',      text:'What would you need to see from me to feel like we\'ve truly turned a corner?' },
+  { tag:'Hard',      text:'What are you most afraid to ask me — and can you ask it now?' },
 ];
 
 // ── HELPERS ──────────────────────────────────────────────────────────────────
@@ -443,8 +529,8 @@ window.submitCheckin = async function() {
     state.ciMood = '';
     document.querySelectorAll('.mood-btn').forEach(x => x.classList.remove('sel'));
     toast('Check-in sent ♡');
-    loadCheckins();
-  } catch(e) { toast('Error saving — check Firebase.'); }
+    try { await loadCheckins(); } catch(_){}
+  } catch(e) { toast('Error: ' + e.message); }
   finally {
     btn.innerHTML = 'Send check-in';
     btn.disabled = false;
@@ -474,8 +560,8 @@ window.submitGratitude = async function() {
     await addDoc(collection(db,'gratitude'), { who: state.grWho, name: state.names[state.grWho], text, ts: new Date() });
     document.getElementById('gr-text').value = '';
     toast('Posted to the wall ♡');
-    loadGratitude();
-  } catch(e) { toast('Error — check Firebase.'); }
+    try { await loadGratitude(); } catch(_){}
+  } catch(e) { toast('Error: ' + e.message); }
   finally {
     btn.innerHTML = 'Post to wall';
     btn.disabled = false;
@@ -532,7 +618,7 @@ window.sendLetter = async function() {
     await addDoc(collection(db,'letters'), { who: state.ltWho, name: state.names[state.ltWho], text, read: false, ts: new Date() });
     document.getElementById('lt-text').value = '';
     toast('Letter sent ♡');
-  } catch(e) { toast('Error — check Firebase.'); }
+  } catch(e) { toast('Error: ' + e.message); }
   finally {
     btn.innerHTML = 'Send letter';
     btn.disabled = false;
