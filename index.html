@@ -178,7 +178,6 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
     <div class="nav-tabs">
       <button class="nav-tab active" onclick="showTab('checkin',this)">Check-in</button>
       <button class="nav-tab" onclick="showTab('gratitude',this)">Gratitude</button>
-      <button class="nav-tab" onclick="showTab('prompts',this)">Prompts</button>
       <button class="nav-tab" onclick="showTab('letters',this)">Letters</button>
       <button class="nav-tab" onclick="showTab('goals',this)">Our List</button>
     </div>
@@ -215,47 +214,31 @@ textarea:focus, input[type=text]:focus { border-color: var(--clay); background: 
       <div class="gratitude-grid" id="gr-wall"><div class="section-loading" style="grid-column:1/-1">Loading...</div></div>
     </div>
 
-    <!-- PROMPTS -->
-    <div id="panel-prompts" class="panel">
+    <!-- LETTERS (with optional prompt) -->
+    <div id="panel-letters" class="panel">
       <div class="prompt-card">
         <div class="prompt-tag" id="p-tag">Memory</div>
         <div class="prompt-text" id="p-text">"What's a moment from early in our relationship that still makes you smile?"</div>
-        <button class="btn btn-outline-cream" onclick="newPrompt()">New prompt →</button>
-      </div>
-      <div class="card">
-        <h3>How to use prompts</h3>
-        <p class="card-muted">Pick a prompt you both love and use it as the start of your next call — or write your answer in Letters. Some of the best conversations start with a simple question.</p>
-      </div>
-      <div class="card">
-        <h3>Prompt responses</h3>
-        <div id="p-feed"><div class="section-loading">Loading...</div></div>
-      </div>
-    </div>
-
-    <!-- LETTERS -->
-    <div id="panel-letters" class="panel">
-      <div class="view-toggle">
-        <button class="vt-btn active" onclick="setLetterView('write',this)">Write</button>
-        <button class="vt-btn" onclick="setLetterView('inbox',this)">Inbox</button>
-      </div>
-      <div id="lv-write">
-        <div class="card">
-          <h3>Write a letter</h3>
-          <div class="who-row">
-            <button class="who-btn active" id="lt-her" onclick="setWho('lt','her')">From her</button>
-            <button class="who-btn" id="lt-him" onclick="setWho('lt','him')">From him</button>
-          </div>
-          <textarea id="lt-text" style="min-height:160px" placeholder="Write whatever's in your heart. No pressure to be perfect..."></textarea>
-          <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
-            <button class="btn btn-primary" onclick="sendLetter()" id="lt-btn">Send letter</button>
-            <span style="font-size:12px;color:var(--light-muted)">Only you two can read it</span>
-          </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-outline-cream" onclick="newPrompt()">New prompt →</button>
+          <button class="btn btn-outline-cream" onclick="usePrompt()">Use this prompt ↓</button>
         </div>
       </div>
-      <div id="lv-inbox" style="display:none">
-        <div class="card">
-          <div id="lt-feed"><div class="section-loading">Loading...</div></div>
+      <div class="card">
+        <h3>Write a letter</h3>
+        <div class="who-row">
+          <button class="who-btn active" id="lt-her" onclick="setWho('lt','her')">Her</button>
+          <button class="who-btn" id="lt-him" onclick="setWho('lt','him')">Him</button>
         </div>
+        <textarea id="lt-text" style="min-height:180px" placeholder="Write whatever's in your heart — answer a prompt above, or just say what's on your mind..."></textarea>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+          <button class="btn btn-primary" onclick="sendLetter()" id="lt-btn">Send letter</button>
+          <span style="font-size:12px;color:var(--light-muted)">Only you two can read it</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Inbox</h3>
+        <div id="lt-feed"><div class="section-loading">Loading...</div></div>
       </div>
     </div>
 
@@ -484,7 +467,6 @@ window.showTab = function(id, btn) {
   btn.classList.add('active');
   if (id === 'letters') loadLetters();
   if (id === 'goals') loadGoals();
-  if (id === 'prompts') loadPromptResponses();
 };
 
 // ── WHO PICKER ───────────────────────────────────────────────────────────────
@@ -539,7 +521,7 @@ window.submitCheckin = async function() {
 async function loadCheckins() {
   const feed = document.getElementById('ci-feed');
   try {
-    const q = query(collection(db,'checkins'), orderBy('ts','desc'), limit(20));
+    const q = query(collection(db,'checkins'), orderBy('ts','desc'), limit(500));
     const snap = await getDocs(q);
     if (snap.empty) { feed.innerHTML = '<p class="card-muted">No check-ins yet. Send the first one ♡</p>'; return; }
     feed.innerHTML = snap.docs.map(d => {
@@ -570,7 +552,7 @@ window.submitGratitude = async function() {
 async function loadGratitude() {
   const wall = document.getElementById('gr-wall');
   try {
-    const q = query(collection(db,'gratitude'), orderBy('ts','desc'), limit(20));
+    const q = query(collection(db,'gratitude'), orderBy('ts','desc'), limit(500));
     const snap = await getDocs(q);
     if (snap.empty) { wall.innerHTML = '<p class="card-muted" style="grid-column:1/-1">No notes yet — leave the first one ♡</p>'; return; }
     wall.innerHTML = snap.docs.map(d => {
@@ -587,27 +569,17 @@ window.newPrompt = function() {
   document.getElementById('p-tag').textContent = p.tag;
   document.getElementById('p-text').textContent = `"${p.text}"`;
 };
-async function loadPromptResponses() {
-  const feed = document.getElementById('p-feed');
-  try {
-    const q = query(collection(db,'prompt_responses'), orderBy('ts','desc'), limit(20));
-    const snap = await getDocs(q);
-    if (snap.empty) { feed.innerHTML = '<p class="card-muted">No responses yet. Use Letters to answer a prompt ♡</p>'; return; }
-    feed.innerHTML = snap.docs.map(d => {
-      const r = d.data();
-      return `<div class="entry"><div class="entry-meta"><span class="entry-name">${r.name||r.who}</span> &middot; "${r.prompt}"</div>${r.text}</div>`;
-    }).join('');
-  } catch(e) {}
-}
+window.usePrompt = function() {
+  const p = PROMPTS[state.promptIdx];
+  const ta = document.getElementById('lt-text');
+  ta.value = p.text + '\n\n';
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+};
+
 
 // ── LETTERS ──────────────────────────────────────────────────────────────────
-window.setLetterView = function(v, btn) {
-  btn.parentElement.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('lv-write').style.display = v === 'write' ? 'block' : 'none';
-  document.getElementById('lv-inbox').style.display = v === 'inbox' ? 'block' : 'none';
-  if (v === 'inbox') loadLetters();
-};
+
 window.sendLetter = async function() {
   const text = document.getElementById('lt-text').value.trim();
   if (!text) { toast('Write something first ♡'); return; }
@@ -627,7 +599,7 @@ window.sendLetter = async function() {
 async function loadLetters() {
   const feed = document.getElementById('lt-feed');
   try {
-    const q = query(collection(db,'letters'), orderBy('ts','desc'), limit(30));
+    const q = query(collection(db,'letters'), orderBy('ts','desc'), limit(500));
     const snap = await getDocs(q);
     if (snap.empty) { feed.innerHTML = '<p class="card-muted">No letters yet. Write the first one ♡</p>'; return; }
     feed.innerHTML = snap.docs.map(d => {
